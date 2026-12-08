@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d20">
+<title>Dla Ciebie, Myszko ♡</title>
+<meta name="description" content="Mały kawałek naszego świata. Dla Ciebie, kochanie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#090d20;--navy:#101a35;--pink:#f1b8cf;--rose:#d98eae;--cream:#fff3f6;--muted:#c9c4d7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--cream);font-family:"DM Sans",sans-serif;font-weight:300;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 18% 12%,#29365d66,transparent 36%),radial-gradient(ellipse at 85% 40%,#57274744,transparent 34%),linear-gradient(180deg,#090d20,#10152b 55%,#090d20)}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.12;transform:scale(.55)}}
+a{color:inherit}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+nav{position:absolute;top:0;left:0;right:0;padding:24px 0;z-index:3}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;color:#e8dbe8;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.brand{font-family:"Cormorant Garamond",serif;font-size:21px;letter-spacing:.08em;text-transform:none;color:var(--pink)}
+.nav-note{opacity:.65}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 20px 85px;position:relative}
+.hero-content{max-width:760px;position:relative}
+.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--pink);margin-bottom:25px}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:400}
+h1{font-size:clamp(54px,10vw,112px);line-height:.92;margin:0;color:#fff0f5;text-shadow:0 0 42px #f1b8cf22}
+h1 em{font-weight:400;color:var(--pink)}
+.hero-sub{font-family:"Cormorant Garamond",serif;font-size:clamp(21px,3vw,29px);color:#e0d1e0;margin:30px auto 36px;max-width:570px;line-height:1.45}
+.cta{display:inline-flex;align-items:center;gap:12px;border:1px solid #e8afc8aa;padding:14px 23px;border-radius:999px;text-decoration:none;color:#ffeaf2;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:.3s;background:#ffffff08}
+.cta:hover{background:#e8afc822;transform:translateY(-3px);box-shadow:0 8px 35px #e8afc822}
+.scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;color:#aaa5bb;text-transform:uppercase}
+.scroll:after{content:"";display:block;width:1px;height:32px;background:linear-gradient(var(--pink),transparent);margin:12px auto 0}
+section{padding:105px 0;position:relative}
+.section-kicker{text-align:center;color:var(--rose);font-size:10px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:15px}
+.section-title{text-align:center;font-size:clamp(39px,6vw,65px);margin:0 0 18px;color:#fff0f5}
+.section-intro{text-align:center;color:var(--muted);max-width:620px;line-height:1.8;margin:0 auto 55px;font-size:14px}
+.love-card{max-width:790px;margin:auto;padding:clamp(28px,6vw,62px);border:1px solid #e7b6cc35;background:linear-gradient(135deg,#ffffff0b,#e5a8c30a);border-radius:8px;box-shadow:0 25px 90px #0003;position:relative}
+.love-card:before,.love-card:after{content:"✧";position:absolute;color:var(--pink);font-size:24px;opacity:.7}
+.love-card:before{top:18px;left:22px}.love-card:after{bottom:18px;right:22px}
+.letter{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,2.4vw,25px);line-height:1.72;color:#f1e4eb;white-space:pre-line}
+.letter strong{font-weight:600;color:#f4bfd4}
+.signature{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:29px;color:var(--pink);text-align:right;margin-top:28px}
+.timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:850px;margin:0 auto}
+.memory{padding:30px;border:1px solid #e7b6cc30;background:#ffffff08;min-height:205px;position:relative;overflow:hidden}
+.memory .date{font-size:10px;letter-spacing:.2em;color:var(--pink);text-transform:uppercase}
+.memory h3{font-size:31px;margin:12px 0;color:#fff0f5}
+.memory p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+.memory .ornament{position:absolute;right:18px;bottom:8px;font-size:48px;color:#e9a9c51c}
+.counter{max-width:760px;margin:0 auto;text-align:center;padding:42px 25px;border-top:1px solid #e7b6cc35;border-bottom:1px solid #e7b6cc35}
+.counter-label{color:var(--pink);font-size:10px;letter-spacing:.25em;text-transform:uppercase}
+#days{font-family:"Cormorant Garamond",serif;font-size:clamp(70px,13vw,125px);line-height:1;color:#fff0f5;margin:15px 0 5px}
+.counter-caption{font-family:"Cormorant Garamond",serif;font-size:24px;color:#d9cbd9}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.photo{aspect-ratio:4/5;border:1px solid #e7b6cc44;background:linear-gradient(145deg,#28304c,#40263f 70%,#1a2039);position:relative;overflow:hidden;display:grid;place-items:center}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo .placeholder{text-align:center;padding:20px;color:#f0d7e3;position:relative}
+.placeholder b{display:block;font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:400;margin:9px 0}
+.placeholder span{font-size:10px;letter-spacing:.12em;opacity:.7}
+.photo-caption{text-align:center;font-family:"Cormorant Garamond",serif;font-size:21px;color:#e9cbd9;margin-top:14px}
+.photo-help{text-align:center;font-size:11px;color:#a9a4b7;margin-top:25px;line-height:1.8}
+.surprise{text-align:center;max-width:700px;margin:auto;padding:55px 25px;border:1px solid #e7b6cc35;background:radial-gradient(ellipse at center,#a34e7930,transparent 70%)}
+.surprise .lock{font-size:34px;margin-bottom:18px}
+.surprise h2{font-size:clamp(38px,6vw,58px);margin:0 0 12px}
+.surprise p{color:var(--muted);font-size:13px;line-height:1.8}
+#reveal{margin-top:20px;cursor:pointer;font:inherit}
+.hidden-note{display:none;margin:30px auto 0;max-width:520px;font-family:"Cormorant Garamond",serif;font-size:27px;line-height:1.5;color:#ffe6ef;animation:appear .9s ease both}
+.hidden-note.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+footer{text-align:center;padding:55px 20px 65px;color:#aaa5bb;font-size:11px;letter-spacing:.1em}
+footer .heart{color:var(--pink);font-size:20px;display:block;margin-bottom:12px}
+.floating-heart{position:fixed;bottom:-30px;z-index:5;pointer-events:none;animation:floatUp 7s linear forwards;color:#e99cbd;text-shadow:0 0 15px #e99cbd77}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.7}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.petal{position:fixed;top:-25px;z-index:4;pointer-events:none;color:#e9a9c5;opacity:.55;animation:fall 10s linear forwards}
+@keyframes fall{to{transform:translate(80px,110vh) rotate(500deg);opacity:0}}
+@media(max-width:700px){.wrap{width:min(100% - 32px,560px)}nav{padding:19px 0}.nav-note{display:none}section{padding:78px 0}.timeline{grid-template-columns:1fr}.photos{grid-template-columns:1fr;max-width:390px;margin:auto}.photo{aspect-ratio:5/4}.love-card{padding:32px 25px}.hero{min-height:94svh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<nav><div class="wrap nav-inner"><div class="brand">dla Ciebie ♡</div><div class="nav-note">mały kawałek naszego świata</div></div></nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">tylko dla jednej osoby</div>
+    <h1>Hej, <em>Myszko</em></h1>
+    <p class="hero-sub">zrobiłem dla Ciebie małe miejsce, w którym chciałbym opowiedzieć Ci, jak bardzo jesteś dla mnie wyjątkowa</p>
+    <a class="cta" href="#list">wejdź do naszego świata <span>♡</span></a>
+  </div>
+  <div class="scroll">powoli, to wszystko dla Ciebie</div>
+</header>
+
+<main>
+<section id="list">
+  <div class="wrap">
+    <div class="section-kicker">kilka słów prosto z serca</div>
+    <h2 class="section-title">Moja najdroższa</h2>
+    <p class="section-intro">Nie wszystko da się zmieścić na jednej stronie, ale chciałem spróbować napisać choć część tego, co noszę w sercu.</p>
+    <article class="love-card">
+      <div class="letter">Kochanie,
+
+czasami zastanawiam się, jak to możliwe, że jedna osoba potrafi stać się tak ważną częścią codzienności. Pojawiłaś się w moim życiu i sprawiłaś, że zwyczajne chwile zaczęły znaczyć znacznie więcej. I chociaż nie zawsze potrafię idealnie ubrać w słowa to, co czuję, chcę, żebyś wiedziała, że jesteś dla mnie kimś naprawdę wyjątkowym.
+
+Pamiętam <strong>7 maja 2026 roku</strong> — początek naszej historii. A szczególnie pamiętam <strong>17 maja</strong>. Dzień, w którym pierwszy raz wyznałaś mi miłość. Nie wiem, czy potrafię opisać, jak cudowne i wyjątkowe było to dla mnie uczucie. To wspomnienie ma w moim sercu swoje własne, szczególne miejsce. Chciałbym, żebyś zawsze wiedziała, jak wiele dla mnie znaczyło.
+
+Pamiętam też nasze pierwsze wspólne filmowe wieczory — <strong>„Zmierzch”</strong> i <strong>„Roszpunkę”</strong>. Może dla kogoś to po prostu dwa filmy, ale dla mnie to małe kawałki naszej wspólnej historii. Lubię myśleć, że kiedyś będziemy wspominać je z uśmiechem, mając za sobą jeszcze mnóstwo kolejnych wieczorów, rozmów, śmiechu i chwil tylko dla nas.
+
+Myszko, nie obiecuję Ci, że każdy dzień będzie idealny. Wiem jednak, że chcę się starać, dbać o nas i dawać Ci powody, żebyś czuła się kochana, ważna i doceniana. Chcę poznawać Cię coraz bardziej, odkrywać z Tobą nowe rzeczy i tworzyć wspomnienia, do których będziemy wracać.
+
+To wszystko, co do tej pory przeżyliśmy, jest jeszcze tak niewielką częścią tego, co chciałbym z Tobą przeżyć. <strong>Liczą się dla mnie nie tylko te pierwsze wspomnienia, ale przede wszystkim wszystkie następne, które dopiero przed nami.</strong>
+
+Dziękuję Ci za to, że jesteś. Za Twoją obecność, za czułość, za te małe momenty, które potrafią poprawić mi cały dzień. Kocham Cię, Skarbie. I mam nadzieję, że przed nami jeszcze naprawdę piękna historia.
+
+</div>
+      <div class="signature">Twój, całym sercem ♡</div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-kicker">nasza mała oś czasu</div>
+    <h2 class="section-title">Początki czegoś pięknego</h2>
+    <p class="section-intro">Są daty, które stają się wyjątkowe nie przez to, co jest w kalendarzu, ale przez osobę, z którą je dzielimy.</p>
+    <div class="timeline">
+      <article class="memory"><div class="date">07 · 05 · 2026</div><h3>Początek naszej historii</h3><p>Dzień, od którego zaczęło się coś, co z czasem stało się dla mnie tak ważne. Nasz pierwszy rozdział.</p><div class="ornament">✧</div></article>
+      <article class="memory"><div class="date">17 · 05 · 2026</div><h3>Te wyjątkowe słowa</h3><p>Pierwszy raz powiedziałaś mi, że mnie kochasz. Jedno z najpiękniejszych i najbardziej wyjątkowych wspomnień, jakie mam.</p><div class="ornament">♡</div></article>
+      <article class="memory"><div class="date">nasze filmowe chwile</div><h3>Zmierzch i Roszpunka</h3><p>Dwa pierwsze wspólne seanse. Niby mała rzecz, a jednak jedna z tych, które chcę zachować w pamięci.</p><div class="ornament">☾</div></article>
+      <article class="memory"><div class="date">ciąg dalszy nastąpi...</div><h3>Jeszcze tyle przed nami</h3><p>Kolejne filmy, rozmowy, przytulasy, wspólne plany i tysiące drobiazgów. Nie mogę się doczekać następnych rozdziałów.</p><div class="ornament">✦</div></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-kicker">od kiedy jesteśmy częścią swoich historii</div>
+    <h2 class="section-title">A czas sobie płynie...</h2>
+    <div class="counter">
+      <div class="counter-label">od 7 maja 2026 minęło już</div>
+      <div id="days">—</div>
+      <div class="counter-caption">dni naszej historii ♡</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-kicker">małe kadry, wielkie znaczenie</div>
+    <h2 class="section-title">Nasze wspomnienia</h2>
+    <p class="section-intro">Tutaj chciałbym zatrzymać kilka naszych chwil. Każde zdjęcie to osobna historia, do której zawsze można wrócić.</p>
+    <div class="photos">
+      <div><div class="photo"><img src="images/zdjecie-1.jpg" alt="Nasze wspólne zdjęcie 1" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'"><div class="placeholder"><div>✧</div><b>Nasza chwila</b><span>DODAJ ZDJĘCIE 1</span></div></div><div class="photo-caption">jeden z naszych momentów</div></div>
+      <div><div class="photo"><img src="images/zdjecie-2.jpg" alt="Nasze wspólne zdjęcie 2" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'"><div class="placeholder"><div>♡</div><b>Ty i ja</b><span>DODAJ ZDJĘCIE 2</span></div></div><div class="photo-caption">coś, co chcę pamiętać</div></div>
+      <div><div class="photo"><img src="images/zdjecie-3.jpg" alt="Nasze wspólne zdjęcie 3" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'"><div class="placeholder"><div>☾</div><b>Nasza historia</b><span>DODAJ ZDJĘCIE 3</span></div></div><div class="photo-caption">i jeszcze wiele przed nami</div></div>
+    </div>
+    <p class="photo-help">Aby dodać zdjęcia, włóż je do folderu <b>images</b> i nazwij: zdjecie-1.jpg, zdjecie-2.jpg oraz zdjecie-3.jpg. Możesz też użyć plików .png lub .webp, zmieniając odpowiednio końcówkę w kodzie.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="surprise">
+      <div class="lock">✧ ♡ ✧</div>
+      <div class="section-kicker">mała tajemnica dla Ciebie</div>
+      <h2>Jeszcze jedno, Skarbie...</h2>
+      <p>Jest coś, co zostawiłem specjalnie na sam koniec. Kliknij, jeśli jesteś gotowa.</p>
+      <button class="cta" id="reveal">odkryj niespodziankę ♡</button>
+      <div class="hidden-note" id="hiddenNote">Gdybym mógł wybrać jeszcze raz, wciąż chciałbym poznać właśnie Ciebie. To dopiero początek naszej historii, Myszko. Mam nadzieję, że napiszemy razem jeszcze mnóstwo pięknych rozdziałów. Kocham Cię. ♡</div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span class="heart">♡</span>zrobione z miłością, specjalnie dla Ciebie<br><br>nasza historia · od 07.05.2026</footer>
+<script>
+const starBox=document.getElementById('stars');
+for(let i=0;i<115;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.opacity=(.2+Math.random()*.65);starBox.appendChild(s)}
+const start=new Date(2026,4,7);const today=new Date();today.setHours(0,0,0,0);document.getElementById('days').textContent=Math.max(0,Math.floor((today-start)/86400000));
+document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('hiddenNote').classList.add('show');document.getElementById('reveal').textContent='♡ niespodzianka odkryta ♡';document.getElementById('reveal').disabled=true;for(let i=0;i<24;i++)setTimeout(()=>{const h=document.createElement('span');h.className='floating-heart';h.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),7200)},i*90)});
+setInterval(()=>{if(Math.random()>.35){const p=document.createElement('span');p.className='petal';p.textContent=['✿','✧','❀'][Math.floor(Math.random()*3)];p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*12)+'px';p.style.animationDuration=(8+Math.random()*6)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),15000)}},1300);
+</script>
+</body>
+</html>
