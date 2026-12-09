@@ -58,6 +58,47 @@ section{padding:105px 0;position:relative}
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
 .photo{aspect-ratio:4/5;border:1px solid #e7b6cc44;background:linear-gradient(145deg,#28304c,#40263f 70%,#1a2039);position:relative;overflow:hidden;display:grid;place-items:center}
 .photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+  /* image function */
+.photo img {
+    cursor: zoom-in;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(5, 7, 18, 0.94);
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid #e7b6cc55;
+    box-shadow: 0 0 50px #e7b6cc22;
+    cursor: zoom-out;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 40px;
+    cursor: pointer;
+}
 .photo .placeholder{text-align:center;padding:20px;color:#f0d7e3;position:relative}
 .placeholder b{display:block;font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:400;margin:9px 0}
 .placeholder span{font-size:10px;letter-spacing:.12em;opacity:.7}
@@ -238,6 +279,36 @@ for(let i=0;i<115;i++){const s=document.createElement('i');s.className='star';s.
 const start=new Date(2026,4,7);const today=new Date();today.setHours(0,0,0,0);document.getElementById('days').textContent=Math.max(0,Math.floor((today-start)/86400000));
 document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('hiddenNote').classList.add('show');document.getElementById('reveal').textContent='♡ niespodzianka odkryta ♡';document.getElementById('reveal').disabled=true;for(let i=0;i<24;i++)setTimeout(()=>{const h=document.createElement('span');h.className='floating-heart';h.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),7200)},i*90)});
 setInterval(()=>{if(Math.random()>.35){const p=document.createElement('span');p.className='petal';p.textContent=['✿','✧','❀'][Math.floor(Math.random()*3)];p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*12)+'px';p.style.animationDuration=(8+Math.random()*6)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),15000)}},1300);
+  // image function
+const lightbox = document.createElement('div');
+lightbox.className = 'lightbox';
+
+lightbox.innerHTML = `
+    <button class="lightbox-close" aria-label="Zamknij">&times;</button>
+    <img src="" alt="Powiekszone zdjecie">
+`;
+
+document.body.appendChild(lightbox);
+
+const lightboxImg = lightbox.querySelector('img');
+
+document.querySelectorAll('.photo img').forEach(img => {
+    img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('active');
+    });
+});
+
+function closeLightbox() {
+    lightbox.classList.remove('active');
+}
+
+lightbox.addEventListener('click', closeLightbox);
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+});
 </script>
 </body>
 </html>
