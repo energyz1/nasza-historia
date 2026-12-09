@@ -272,12 +272,12 @@ Dziękuję Ci za to, że jesteś. Za Twoją obecność, za czułość, za te ma�
   </div>
 </section>
 </main>
-<footer><span class="heart">♡</span>z</footer>
+<footer><span class="heart">♡</span></footer>
 <script>
 const starBox=document.getElementById('stars');
 for(let i=0;i<115;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.opacity=(.2+Math.random()*.65);starBox.appendChild(s)}
 const start=new Date(2026,4,7);const today=new Date();today.setHours(0,0,0,0);document.getElementById('days').textContent=Math.max(0,Math.floor((today-start)/86400000));
-document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('hiddenNote').classList.add('show');document.getElementById('reveal').textContent='♡ niespodzianka odkryta ♡';document.getElementById('reveal').disabled=true;for(let i=0;i<24;i++)setTimeout(()=>{const h=document.createElement('span');h.className='floating-heart';h.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),7200)},i*90)});
+document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('hiddenNote').classList.add('show');document.getElementById('reveal').textContent='♡';document.getElementById('reveal').disabled=true;for(let i=0;i<24;i++)setTimeout(()=>{const h=document.createElement('span');h.className='floating-heart';h.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),7200)},i*90)});
 setInterval(()=>{if(Math.random()>.35){const p=document.createElement('span');p.className='petal';p.textContent=['✿','✧','❀'][Math.floor(Math.random()*3)];p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*12)+'px';p.style.animationDuration=(8+Math.random()*6)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),15000)}},1300);
   // image function
 const lightbox = document.createElement('div');
